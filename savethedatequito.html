@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Save the Date · Aidan &amp; Alejandra · Victoria</title>
+<title>Save the Date · Alejandra &amp; Aidan · Quito</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   :root{
-    --plum:#26488a; --ink:#1f1f1f; --grey:#6f6f6f; --paper:#fffcf8;
+    --plum:#7a2243; --ink:#1f1f1f; --grey:#6f6f6f; --paper:#fffcf8;
     --bg:#f3eee9; --s:0.8; --W:400px; --k:0.47;
   }
   *{box-sizing:border-box}
@@ -45,9 +45,9 @@
   body.flipped .flipper{transform:rotateY(180deg)}
   .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
     background-color:var(--paper);background-size:cover;background-repeat:no-repeat;
-    box-shadow:0 22px 44px -12px rgba(30,40,70,.28), 0 4px 10px rgba(0,0,0,.07)}
-  .front{background-image:url(frontv.jpg);background-position:right center}
-  .back{background-image:url(backv.jpg);background-position:left center;transform:rotateY(180deg) translateZ(1px)}
+    box-shadow:0 22px 44px -12px rgba(70,30,45,.28), 0 4px 10px rgba(0,0,0,.07)}
+  .front{background-image:url(savethedate/frontq.jpg);background-position:right center}
+  .back{background-image:url(savethedate/backq.jpg);background-position:left center;transform:rotateY(180deg) translateZ(1px)}
   .front{transform:translateZ(1px)}
   /* safeguard for browsers that ignore backface-visibility (e.g. some Firefox setups):
      swap which face is visible exactly at the halfway point of the flip */
@@ -81,7 +81,7 @@
   .b .mhead .m{font-size:19.2px;letter-spacing:.3em}
   .b .mhead .y{font-size:16px;letter-spacing:.25em;font-variant-numeric:oldstyle-nums}
   .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:269px}
-  .wd{margin-top:14px;border-bottom:1px solid #d7deea;padding-bottom:6px}
+  .wd{margin-top:14px;border-bottom:1px solid #e3d3d9;padding-bottom:6px}
   .wd div{text-align:center;font-family:Montserrat, Arial, sans-serif;font-size:8.5px;font-weight:500;letter-spacing:.15em;color:var(--grey)}
   .days{margin-top:6px}
   .days div{position:relative;height:33.6px;display:flex;align-items:center;justify-content:center;font-size:16px;font-variant-numeric:oldstyle-nums}
@@ -98,20 +98,20 @@
     transform:translateX(0) rotate(0deg);
     transition:transform 1.3s cubic-bezier(.6,.05,.35,1)}
   body.open .sleeveWrap{transform:translateX(calc(-125vw / var(--k))) rotate(-7deg);pointer-events:none}
-  .bob{position:absolute;inset:0;filter:drop-shadow(0 18px 26px rgba(30,40,70,.22)) drop-shadow(0 3px 6px rgba(0,0,0,.08))}
+  .bob{position:absolute;inset:0;filter:drop-shadow(0 18px 26px rgba(70,30,45,.22)) drop-shadow(0 3px 6px rgba(0,0,0,.08))}
   .sleeve{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;
     background:
       radial-gradient(140% 100% at 30% 20%, rgba(255,255,255,.45), rgba(255,255,255,0) 60%),
-      #dde5ef;
+      #ecdad6;
     -webkit-mask:radial-gradient(circle at 100% 50%, transparent 30px, #000 31px);
             mask:radial-gradient(circle at 100% 50%, transparent 30px, #000 31px)}
-  .sleeve::before{content:"";position:absolute;inset:14px;border:1px solid rgba(38,72,138,.28)}
+  .sleeve::before{content:"";position:absolute;inset:14px;border:1px solid rgba(122,34,67,.28)}
   .sleeve::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .45  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
   /* monogram */
   .mono{position:relative;width:calc(var(--W) * .5);height:calc(var(--W) * .5);border-radius:50%;
-    border:1px solid rgba(38,72,138,.55);display:flex;align-items:center;justify-content:center;color:var(--plum)}
-  .mono::before{content:"";position:absolute;inset:calc(var(--W) * .018);border-radius:50%;border:1px solid rgba(38,72,138,.25)}
+    border:1px solid rgba(122,34,67,.55);display:flex;align-items:center;justify-content:center;color:var(--plum)}
+  .mono::before{content:"";position:absolute;inset:calc(var(--W) * .018);border-radius:50%;border:1px solid rgba(122,34,67,.25)}
   .mono .A{font-family:'Cormorant Garamond', Georgia, serif;font-weight:300;font-size:calc(var(--W) * .2);line-height:1;letter-spacing:0}
   .mono .amp{font-family:'Pinyon Script', cursive;font-size:calc(var(--W) * .13);line-height:1;margin:0 calc(var(--W) * -.012);
     transform:translateY(calc(var(--W) * .03))}
@@ -124,7 +124,7 @@
   .again{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--plum);border-radius:50%;
     opacity:0;pointer-events:none;transform:rotate(90deg) scale(.8);transition:opacity .5s, transform .6s cubic-bezier(.3,.7,.3,1), background-color .2s}
   body.ready.seen .again{opacity:1;pointer-events:auto;transform:none}
-  .again:hover{background-color:rgba(38,72,138,.07)}
+  .again:hover{background-color:rgba(122,34,67,.07)}
   .again:active svg{transform:rotate(-40deg)}
   .again svg{transition:transform .3s}
   .again:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
@@ -158,21 +158,21 @@
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;margin-top:40px">
             <div class="eyebrow" data-i="for"></div>
-            <div class="names">AIDAN &amp; ALEJANDRA</div>
+            <div class="names">ALEJANDRA &amp; AIDAN</div>
           </div>
           <div class="date"><div class="bar"></div><div class="col">
             <div class="dow" data-i="dow"></div>
             <div class="month" data-i="month"></div>
-            <div class="day">31</div>
+            <div class="day">6</div>
             <div class="year">2027</div>
-            <div class="place" data-i="place"></div>
+            <div class="place">Quito, Ecuador</div>
           </div></div>
           <div class="script" style="font-size:26px;line-height:1.2;margin-top:30px" data-i="follow"></div>
         </div></div></div>
 
         <div class="face back"><div class="inner"><div class="b">
           <h2 data-i="excited"></h2>
-          <div class="who">Aidan &amp; Alejandra</div>
+          <div class="who">Alejandra &amp; Aidan</div>
           <div class="mhead"><span class="m" data-i="month"></span><span class="y">2027</span></div>
           <div class="grid wd" id="wd"></div>
           <div class="grid days" id="days"></div>
@@ -197,16 +197,16 @@
 <script>
 (function(){
   var T = {
-    en:{msg:'a special message for you!', for:'FOR THE WEDDING OF', dow:'SATURDAY', month:'JULY', place:'Victoria, Canada', follow:'Invitation to Follow',
+    en:{msg:'a special message for you!', for:'FOR THE WEDDING OF', dow:'SATURDAY', month:'NOVEMBER', follow:'Invitation to Follow',
         excited:'We’re so excited to celebrate with you!', add:'ADD TO CALENDAR', again:'Replay',
         tapOpen:'tap to open', tapFlip:'tap the card to flip', open:'Open', flip:'Flip card',
         days:['S','M','T','W','T','F','S'],
-        cal:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Aidan%20%26%20Alejandra%27s%20Wedding&dates=20270731/20270801&location=Victoria%2C%20BC%2C%20Canada&details=Save%20the%20date!%20Invitation%20to%20follow.'},
-    es:{msg:'¡un mensaje especial para ti!', for:'PARA LA BODA DE', dow:'SÁBADO', month:'JULIO', place:'Victoria, Canadá', follow:'Invitación próximamente',
+        cal:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Alejandra%20%26%20Aidan%27s%20Wedding&dates=20271106/20271107&location=Quito%2C%20Ecuador&details=Save%20the%20date!%20Invitation%20to%20follow.'},
+    es:{msg:'¡un mensaje especial para ti!', for:'PARA LA BODA DE', dow:'SÁBADO', month:'NOVIEMBRE', follow:'Invitación próximamente',
         excited:'¡Nos emociona mucho celebrar contigo!', add:'AGREGAR AL CALENDARIO', again:'Ver de nuevo',
         tapOpen:'toca para abrir', tapFlip:'toca la tarjeta para girarla', open:'Abrir', flip:'Girar tarjeta',
         days:['D','L','M','M','J','V','S'],
-        cal:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20de%20Aidan%20y%20Alejandra&dates=20270731/20270801&location=Victoria%2C%20BC%2C%20Canada&details=Save%20the%20date!%20Invitaci%C3%B3n%20pr%C3%B3ximamente.'}
+        cal:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20de%20Alejandra%20y%20Aidan&dates=20271106/20271107&location=Quito%2C%20Ecuador&details=Save%20the%20date!%20Invitaci%C3%B3n%20pr%C3%B3ximamente.'}
   };
   var body = document.body, lang = 'en';
   try {
@@ -214,13 +214,13 @@
     if (String(langs[0]).toLowerCase().indexOf('es') === 0) lang = 'es';
   } catch(e){}
 
-  // calendar: July 2027 starts on a Thursday
+  // calendar: November 2027 starts on a Monday
   var days = document.getElementById('days');
-  var HEART = '<svg class="heart" aria-hidden="true" viewBox="0 0 52 48" width="37" height="34"><path pathLength="1" d="M26 44 C 10 33, 2 23, 5 13 C 8 4, 20 3, 26 13 C 31 3, 44 2, 47 12 C 50 22, 42 32, 25 45 C 23 43, 21 41, 20 40" fill="none" stroke="#26488a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var HEART = '<svg class="heart" aria-hidden="true" viewBox="0 0 52 48" width="37" height="34"><path pathLength="1" d="M26 44 C 10 33, 2 23, 5 13 C 8 4, 20 3, 26 13 C 31 3, 44 2, 47 12 C 50 22, 42 32, 25 45 C 23 43, 21 41, 20 40" fill="none" stroke="#7a2243" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   for (var i = 0; i < 35; i++) {
-    var n = i - 4 + 1, c = document.createElement('div');
-    if (n >= 1 && n <= 31) {
-      if (n === 31) { c.className = 'wed'; c.innerHTML = HEART + '<span>31</span>'; }
+    var n = i - 1 + 1, c = document.createElement('div');
+    if (n >= 1 && n <= 30) {
+      if (n === 6) { c.className = 'wed'; c.innerHTML = HEART + '<span>6</span>'; }
       else c.innerHTML = '<span>' + n + '</span>';
     }
     days.appendChild(c);
