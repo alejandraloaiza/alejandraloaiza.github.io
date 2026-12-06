@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save the Date · Aidan &amp; Alejandra · Victoria &amp; Quito</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#7a2243; --vic:#26488a; --qui:#7a2243; --ink:#1f1f1f; --grey:#6f6f6f; --paper:#fffcf8;
+    --bg:#f3eee9; --s:0.8; --W:400px; --k:0.47;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background: radial-gradient(120% 90% at 50% 40%, #faf7f3 0%, var(--bg) 70%, #ece5de 100%);
+    font-family:'Cormorant Garamond', Georgia, serif; color:var(--ink);
+    overflow:hidden; -webkit-tap-highlight-color:transparent;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+  /* top language toggle */
+  .lang{position:fixed;top:14px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:20;
+    font-family:Montserrat, Arial, sans-serif;font-size:11px;letter-spacing:.22em;color:var(--grey)}
+  .lang button{padding:10px 6px;min-height:44px;letter-spacing:.22em;border-bottom:1px solid transparent}
+  .lang button[aria-pressed="true"]{color:var(--plum)}
+  .lang button[aria-pressed="true"] span{border-bottom:1px solid var(--plum);padding-bottom:3px}
+  .lang .sep{align-self:center;opacity:.5}
+
+  .stage{height:100%}
+  .msg{position:fixed;left:0;right:0;margin:0;text-align:center;font-style:italic;font-size:19px;color:var(--grey);letter-spacing:.02em;
+    top:calc(50% - var(--W) * 1.4 * var(--k) / 2 - 48px);transition:opacity .5s}
+  body.open .msg{opacity:0}
+
+  /* the whole set (card + sleeve) starts small, then grows */
+  .scene{position:fixed;left:50%;top:50%;width:var(--W);height:calc(var(--W) * 1.4);
+    transform:translate(-50%,-50%) scale(var(--k));transition:transform 1.1s cubic-bezier(.25,.7,.25,1)}
+  body.zoom .scene{transform:translate(-50%,-50%) scale(1.06)}
+
+  /* card */
+  .card{position:absolute;inset:0;perspective:2200px;cursor:pointer}
+  .flipper{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.25,1)}
+  body.flipped .flipper{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+    background-color:var(--paper);background-size:cover;background-repeat:no-repeat;
+    box-shadow:0 22px 44px -12px rgba(70,30,45,.28), 0 4px 10px rgba(0,0,0,.07)}
+  .front{background-image:url(front.jpg);background-position:right center}
+  .back{background-image:url(back.jpg);background-position:left center;transform:rotateY(180deg) translateZ(1px)}
+  .front{transform:translateZ(1px)}
+  /* safeguard for browsers that ignore backface-visibility (e.g. some Firefox setups):
+     swap which face is visible exactly at the halfway point of the flip */
+  .front{visibility:visible;transition:visibility 0s linear .5s}
+  .back{visibility:hidden;transition:visibility 0s linear .5s}
+  body.flipped .front{visibility:hidden}
+  body.flipped .back{visibility:visible}
+  .inner{position:absolute;left:0;top:0;width:500px;height:700px;transform:scale(var(--s));transform-origin:0 0}
+
+  /* front layout (500x700 design units) */
+  .f{width:500px;height:700px;padding:0 56px;display:flex;flex-direction:column;justify-content:center}
+  .big{font-size:66px;font-weight:300;letter-spacing:.2em;line-height:.95}
+  .script{font-family:'Pinyon Script', cursive}
+  .theRow{display:flex;align-items:baseline;gap:4px;margin-left:-6px}
+  .eyebrow{font-size:12.5px;font-weight:500;letter-spacing:.24em}
+  .names{font-size:26px;letter-spacing:.14em;line-height:1.1}
+  .date{display:flex;gap:16px;margin-top:34px;margin-left:-17px}
+  .date .bar{width:1px;background:var(--plum)}
+  .date .col{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:4px 0}
+  .dow{font-family:Montserrat, Arial, sans-serif;font-size:9.5px;font-weight:500;letter-spacing:.38em;color:var(--grey)}
+  .month{font-size:24px;letter-spacing:.2em;line-height:1.15}
+  .day{font-size:64px;font-weight:500;line-height:.95;color:var(--plum);margin-left:-2px}
+  .year{font-size:11.5px;font-weight:600;letter-spacing:.42em;margin-top:4px}
+  .place{font-size:18px;font-style:italic;margin-top:2px}
+
+  /* back layout */
+  .b{width:500px;height:700px;padding:0 40px 0 130px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .b h2{margin:0;font-weight:400;font-family:'Pinyon Script', cursive;font-size:32px;line-height:1.15;color:var(--plum);text-align:center;max-width:300px}
+  .b .who{font-size:16.8px;font-style:italic;color:var(--grey);margin-top:9.6px}
+  .b .mhead{display:flex;align-items:baseline;gap:11px;margin-top:32px}
+  .b .mhead .m{font-size:19.2px;letter-spacing:.3em}
+  .b .mhead .y{font-size:16px;letter-spacing:.25em;font-variant-numeric:oldstyle-nums}
+  .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:269px}
+  .wd{margin-top:14px;border-bottom:1px solid #e3d3d9;padding-bottom:6px}
+  .wd div{text-align:center;font-family:Montserrat, Arial, sans-serif;font-size:8.5px;font-weight:500;letter-spacing:.15em;color:var(--grey)}
+  .days{margin-top:6px}
+  .days div{position:relative;height:33.6px;display:flex;align-items:center;justify-content:center;font-size:16px;font-variant-numeric:oldstyle-nums}
+  .days .wed{color:var(--plum)}
+  .days span{position:relative}
+  .heart{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);overflow:visible}
+  .heart path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 0s linear .55s}
+  body.flipped .heart path{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.5,.1,.3,1) .7s}
+  .cal{margin-top:32px;display:inline-block;border:1px solid var(--plum);padding:12px 40px;font-family:Montserrat, Arial, sans-serif;
+    font-size:8.8px;font-weight:500;letter-spacing:.26em;color:var(--plum);text-decoration:none;background:rgba(255,252,248,.6)}
+
+
+  .label{font-family:Montserrat, Arial, sans-serif;font-size:8.5px;font-weight:500;letter-spacing:.24em;margin-bottom:6px}
+  .mini{width:176px;display:flex;flex-direction:column;align-items:center}
+  .mini .mh{display:flex;align-items:baseline;gap:8px}
+  .mini .mh .m{font-size:14px;letter-spacing:.22em}
+  .mini .mh .y{font-size:13px;letter-spacing:.22em;font-variant-numeric:oldstyle-nums}
+  .mini .grid{width:176px}
+  .mini .wd{margin-top:10px;padding-bottom:5px}
+  .mini .wd div{font-size:7.5px;letter-spacing:.1em}
+  .mini .days{margin-top:4px}
+  .mini .days div{height:24px;font-size:13px}
+  .mini .mp{font-size:14px;font-style:italic;margin-top:10px}
+  .mini .cal{margin-top:12px;padding:9px 10px;font-size:7.5px;letter-spacing:.16em}
+  .mini .heart{width:27px;height:25px}
+  .mono .A1{color:var(--vic)} .mono .A2{color:var(--qui)} .mono .amp{color:var(--grey)}
+  /* sleeve */
+  .sleeveWrap{position:absolute;left:-4%;top:-3%;width:108%;height:106%;z-index:5;
+    transform:translateX(0) rotate(0deg);
+    transition:transform 1.3s cubic-bezier(.6,.05,.35,1)}
+  body.open .sleeveWrap{transform:translateX(calc(-125vw / var(--k))) rotate(-7deg);pointer-events:none}
+  .bob{position:absolute;inset:0;filter:drop-shadow(0 18px 26px rgba(70,30,45,.22)) drop-shadow(0 3px 6px rgba(0,0,0,.08))}
+  .sleeve{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(140% 100% at 30% 20%, rgba(255,255,255,.45), rgba(255,255,255,0) 60%),
+      #ebe4dd;
+    -webkit-mask:radial-gradient(circle at 100% 50%, transparent 30px, #000 31px);
+            mask:radial-gradient(circle at 100% 50%, transparent 30px, #000 31px)}
+  .sleeve::before{content:"";position:absolute;inset:14px;border:1px solid rgba(90,80,80,.25)}
+  .sleeve::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .45  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  /* monogram */
+  .mono{position:relative;width:calc(var(--W) * .5);height:calc(var(--W) * .5);border-radius:50%;
+    border:1px solid rgba(90,80,80,.45);display:flex;align-items:center;justify-content:center;color:var(--plum)}
+  .mono::before{content:"";position:absolute;inset:calc(var(--W) * .018);border-radius:50%;border:1px solid rgba(90,80,80,.22)}
+  .mono .A{font-family:'Cormorant Garamond', Georgia, serif;font-weight:300;font-size:calc(var(--W) * .2);line-height:1;letter-spacing:0}
+  .mono .amp{font-family:'Pinyon Script', cursive;font-size:calc(var(--W) * .13);line-height:1;margin:0 calc(var(--W) * -.012);
+    transform:translateY(calc(var(--W) * .03))}
+  .sleeve:focus-visible{outline:2px solid var(--plum);outline-offset:4px}
+
+  .below{position:fixed;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;
+    top:calc(50% + var(--W) * 1.4 * var(--k) / 2 + 18px);transition:top 1.1s cubic-bezier(.25,.7,.25,1)}
+  body.zoom .below{top:calc(50% + var(--W) * 1.4 * 1.06 / 2 + 8px)}
+  .hint{margin:0;font-family:Montserrat, Arial, sans-serif;font-size:10px;letter-spacing:.22em;color:var(--grey);text-transform:uppercase;transition:opacity .5s}
+  .again{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink);border-radius:50%;
+    opacity:0;pointer-events:none;transform:rotate(90deg) scale(.8);transition:opacity .5s, transform .6s cubic-bezier(.3,.7,.3,1), background-color .2s}
+  body.ready.seen .again{opacity:1;pointer-events:auto;transform:none}
+  .again:hover{background-color:rgba(122,34,67,.07)}
+  .again:active svg{transform:rotate(-40deg)}
+  .again svg{transition:transform .3s}
+  .again:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+  .below{margin-top:-6px}
+
+  @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .bob{animation:breathe 3.6s ease-in-out infinite}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important}
+    .scene,.flipper,.sleeveWrap{transition-duration:.01s!important}
+  }
+</style>
+</head>
+<body>
+<nav class="lang" aria-label="Language">
+  <button type="button" data-set="en" aria-pressed="true"><span>EN</span></button>
+  <span class="sep" aria-hidden="true">·</span>
+  <button type="button" data-set="es" aria-pressed="false"><span>ES</span></button>
+</nav>
+
+<main class="stage">
+  <p class="msg" data-i="msg"></p>
+
+  <div class="scene" id="scene">
+    <div class="card" id="card" role="button" tabindex="-1" aria-label="Flip card">
+      <div class="flipper">
+        <div class="face front"><div class="inner"><div class="f">
+          <div style="margin-top:70px">
+            <div class="big">SAVE</div>
+            <div class="theRow"><span class="script" style="font-size:46px;line-height:1;color:var(--vic)">the</span><span class="big">DATE</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:40px">
+            <div class="eyebrow" data-i="for"></div>
+            <div class="names">AIDAN &amp; ALEJANDRA</div>
+          </div>
+          <div style="display:flex;gap:40px;margin-top:34px;margin-left:-17px">
+            <div class="date" style="margin:0"><div class="bar" style="background:var(--vic)"></div><div class="col">
+              <div class="label" style="color:var(--vic)" data-i="civil"></div>
+              <div class="dow" data-i="dow"></div>
+              <div class="month" data-i="jul"></div>
+              <div class="day" style="color:var(--vic)">31</div>
+              <div class="year">2027</div>
+              <div class="place" data-i="vplace"></div>
+            </div></div>
+            <div class="date" style="margin:0"><div class="bar" style="background:var(--qui)"></div><div class="col">
+              <div class="label" style="color:var(--qui)" data-i="religious"></div>
+              <div class="dow" data-i="dow"></div>
+              <div class="month" data-i="nov"></div>
+              <div class="day" style="color:var(--qui)">6</div>
+              <div class="year">2027</div>
+              <div class="place">Quito, Ecuador</div>
+            </div></div>
+          </div>
+          <div class="script" style="font-size:26px;line-height:1.2;margin-top:30px" data-i="follow"></div>
+        </div></div></div>
+
+        <div class="face back"><div class="inner"><div class="b" style="padding:0 20px 0 104px">
+          <h2 data-i="excited" style="color:var(--ink)"></h2>
+          <div class="who">Aidan &amp; Alejandra</div>
+          <div style="display:flex;gap:24px;margin-top:34px;align-items:flex-start">
+            <div class="mini">
+              <div class="mh"><span class="m" data-i="jul"></span><span class="y">2027</span></div>
+              <div class="grid wd" style="border-color:#d7deea"></div>
+              <div class="grid days" id="julDays"></div>
+              <div class="mp" data-i="vplace"></div>
+              <a class="cal" id="calV" target="_blank" rel="noopener" data-i="add" style="border-color:var(--vic);color:var(--vic)"></a>
+            </div>
+            <div class="mini">
+              <div class="mh"><span class="m" data-i="nov"></span><span class="y">2027</span></div>
+              <div class="grid wd"></div>
+              <div class="grid days" id="novDays"></div>
+              <div class="mp">Quito, Ecuador</div>
+              <a class="cal" id="calQ" target="_blank" rel="noopener" data-i="add" style="border-color:var(--qui);color:var(--qui)"></a>
+            </div>
+          </div>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="sleeveWrap"><div class="bob">
+      <button type="button" class="sleeve" id="sleeve" aria-label="Open">
+        <span class="mono" aria-hidden="true"><span class="A A1">A</span><span class="amp">&amp;</span><span class="A A2">A</span></span>
+      </button>
+    </div></div>
+  </div>
+
+  <div class="below">
+    <p class="hint" id="hint" data-i="tapOpen"></p>
+    <button type="button" class="again" id="again" aria-label="Replay"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+  </div>
+</main>
+
+<script>
+(function(){
+  var T = {
+    en:{msg:'a special message for you!', for:'FOR THE WEDDING OF', dow:'SATURDAY', jul:'JULY', nov:'NOVEMBER', vplace:'Victoria, Canada',
+        civil:'CIVIL CEREMONY', religious:'RELIGIOUS CEREMONY', follow:'Invitations to Follow',
+        excited:'We’re so excited to celebrate with you!', add:'ADD TO CALENDAR', again:'Replay',
+        tapOpen:'tap to open', tapFlip:'tap the card to flip', open:'Open', flip:'Flip card',
+        days:['S','M','T','W','T','F','S'],
+        calV:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Aidan%20%26%20Alejandra%27s%20Wedding%20%E2%80%94%20Victoria&dates=20270731/20270801&location=Victoria%2C%20BC%2C%20Canada&details=Save%20the%20date!%20Invitation%20to%20follow.',
+        calQ:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Alejandra%20%26%20Aidan%27s%20Wedding%20%E2%80%94%20Quito&dates=20271106/20271107&location=Quito%2C%20Ecuador&details=Save%20the%20date!%20Invitation%20to%20follow.'},
+    es:{msg:'¡un mensaje especial para ti!', for:'PARA LA BODA DE', dow:'SÁBADO', jul:'JULIO', nov:'NOVIEMBRE', vplace:'Victoria, Canadá',
+        civil:'CEREMONIA CIVIL', religious:'CEREMONIA RELIGIOSA', follow:'Invitaciones próximamente',
+        excited:'¡Nos emociona mucho celebrar contigo!', add:'AGREGAR AL CALENDARIO', again:'Ver de nuevo',
+        tapOpen:'toca para abrir', tapFlip:'toca la tarjeta para girarla', open:'Abrir', flip:'Girar tarjeta',
+        days:['D','L','M','M','J','V','S'],
+        calV:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20de%20Aidan%20y%20Alejandra%20%E2%80%94%20Victoria&dates=20270731/20270801&location=Victoria%2C%20BC%2C%20Canada&details=Save%20the%20date!%20Invitaci%C3%B3n%20pr%C3%B3ximamente.',
+        calQ:'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20de%20Alejandra%20y%20Aidan%20%E2%80%94%20Quito&dates=20271106/20271107&location=Quito%2C%20Ecuador&details=Save%20the%20date!%20Invitaci%C3%B3n%20pr%C3%B3ximamente.'}
+  };
+  var body = document.body, lang = 'en';
+  try {
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+    if (String(langs[0]).toLowerCase().indexOf('es') === 0) lang = 'es';
+  } catch(e){}
+
+  // calendars: July 2027 starts on a Thursday, November 2027 on a Monday
+  function heart(color){ return '<svg class="heart" aria-hidden="true" viewBox="0 0 52 48" width="27" height="25"><path pathLength="1" d="M26 44 C 10 33, 2 23, 5 13 C 8 4, 20 3, 26 13 C 31 3, 44 2, 47 12 C 50 22, 42 32, 25 45 C 23 43, 21 41, 20 40" fill="none" stroke="' + color + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+  function month(id, startDow, total, day, color){
+    var el = document.getElementById(id);
+    for (var i = 0; i < 35; i++) {
+      var n = i - startDow + 1, c = document.createElement('div');
+      if (n >= 1 && n <= total) {
+        if (n === day) { c.innerHTML = heart(color) + '<span style="color:' + color + '">' + n + '</span>'; }
+        else c.innerHTML = '<span>' + n + '</span>';
+      }
+      el.appendChild(c);
+    }
+  }
+  month('julDays', 4, 31, 31, '#26488a');
+  month('novDays', 1, 30, 6, '#7a2243');
+
+  var hint = document.getElementById('hint');
+  function hintKey(){ return body.classList.contains('open') ? 'tapFlip' : 'tapOpen'; }
+  function setLang(l){
+    lang = l; document.documentElement.lang = l;
+    var t = T[l];
+    document.querySelectorAll('[data-i]').forEach(function(el){
+      var k = el.getAttribute('data-i'); if (k in t) el.textContent = t[k];
+    });
+    hint.textContent = t[hintKey()];
+    document.querySelectorAll('.wd').forEach(function(wd){ wd.innerHTML = '';
+      t.days.forEach(function(d){ var e = document.createElement('div'); e.textContent = d; wd.appendChild(e); }); });
+    document.getElementById('calV').href = t.calV;
+    document.getElementById('calQ').href = t.calQ;
+    document.getElementById('sleeve').setAttribute('aria-label', t.open);
+    document.getElementById('card').setAttribute('aria-label', t.flip);
+    document.getElementById('again').setAttribute('aria-label', t.again);
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'); });
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.set); }); });
+
+  // sizing: card fits the screen even when zoomed
+  function fit(){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    // phones: unchanged sizing
+    var W = Math.min(vw * 0.84 / 1.06, (vh - 170) / 1.4 / 1.06, 440);
+    // tablets & computers: let the card grow to about 80% of the screen height
+    if (vw >= 600) {
+      var big = Math.min(vw * 0.84 / 1.06, Math.min(vh - 170, vh * 0.8) / 1.4 / 1.06, 900);
+      W = Math.max(W, big);
+    }
+    W = Math.max(W, 200);
+    document.documentElement.style.setProperty('--W', W + 'px');
+    document.documentElement.style.setProperty('--s', (W / 500).toFixed(4));
+  }
+  window.addEventListener('resize', fit); fit();
+
+  // sequence
+  var busy = false;
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  var card = document.getElementById('card');
+
+  document.getElementById('sleeve').addEventListener('click', function(){
+    if (busy || body.classList.contains('open')) return;
+    busy = true;
+    body.classList.add('open');
+    hint.style.opacity = 0;
+    wait(1250).then(function(){ body.classList.add('zoom'); return wait(1150); }).then(function(){
+      hint.textContent = T[lang].tapFlip; hint.style.opacity = 1;
+      body.classList.add('ready'); card.tabIndex = 0; busy = false;
+    });
+  });
+
+  function flip(){
+    if (busy || !body.classList.contains('ready')) return;
+    body.classList.toggle('flipped');
+    hint.style.opacity = 0;
+    setTimeout(function(){ body.classList.add('seen'); }, 900);
+  }
+  card.addEventListener('click', flip);
+  card.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  document.querySelectorAll('.cal').forEach(function(a){ a.addEventListener('click', function(e){ e.stopPropagation(); }); });
+
+  document.getElementById('again').addEventListener('click', function(){
+    if (busy) return;
+    busy = true; body.classList.remove('ready'); body.classList.remove('seen'); card.tabIndex = -1;
+    var p = Promise.resolve();
+    if (body.classList.contains('flipped')) { body.classList.remove('flipped'); p = wait(1000); }
+    p.then(function(){ body.classList.remove('zoom'); return wait(1150); })
+     .then(function(){ body.classList.remove('open'); return wait(1350); })
+     .then(function(){ hint.textContent = T[lang].tapOpen; hint.style.opacity = 1; busy = false; });
+  });
+
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
